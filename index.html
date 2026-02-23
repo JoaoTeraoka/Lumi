@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="default" data-motion="allow">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="APAFABB: Plataforma de regulação sensorial e jogos cognitivos acessíveis.">
+    <title>APAFABB | Regulação Cognitiva</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="a11y-announcer" class="visually-hidden" aria-live="polite"></div>
+    
+    <a href="#main-content" class="skip-link">Pular para conteúdo principal</a>
+
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="brand">
+                <img class="brand-ribbon" src="img/fita.webp" alt="Fita simbólica do autismo">
+                <span>APAFABB</span>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" id="nav-library" onclick="App.showLibrary()">
+                    <span class="material-symbols-rounded">grid_view</span> Biblioteca
+                </button>
+                <button class="nav-item">
+                    <span class="material-symbols-rounded">favorite</span> Favoritos
+                </button>
+                <div class="nav-separator"></div>
+                <button class="nav-item" onclick="document.getElementById('modal-about').showModal()">
+                    <span class="material-symbols-rounded">info</span> Sobre
+                </button>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <span class="name">Usuário</span>
+                    <span class="status">Modo: Focado</span>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            
+            <header class="top-bar">
+                <button id="btn-panic" class="btn-panic" aria-pressed="false">
+                    <span class="material-symbols-rounded">spa</span>
+                    <span id="panic-text">Modo Calma</span>
+                </button>
+
+                <div class="top-controls">
+                    <span id="score-display" class="score-badge hidden">
+                        Pares: <span id="score-val">0</span>
+                    </span>
+                    <button id="btn-mixer" class="btn-icon" aria-label="Configurações Sensoriais">
+                        <span class="material-symbols-rounded">tune</span>
+                    </button>
+                </div>
+            </header>
+
+            <main id="view-library" class="content-view" id="main-content">
+                <div class="section-header">
+                    <h2>Biblioteca Cognitiva</h2>
+                    <p>Ferramentas selecionadas para redução de ansiedade e foco.</p>
+                </div>
+
+                <div class="grid-cards">
+                    <article class="card">
+                        <div class="card-visual visual-green">
+                            <span class="material-symbols-rounded">grid_on</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Memory Zen</h3>
+                            <div class="tags">
+                                <span class="tag tag-safe">Sem Timer</span>
+                                <span class="tag tag-focus">Foco Visual</span>
+                            </div>
+                            <p>Encontre os pares no seu ritmo. Feedback sonoro harmônico e suave.</p>
+                            <button class="btn-primary" onclick="App.launch('memory')">Jogar</button>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-visual visual-blue">
+                            <span class="material-symbols-rounded">air</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Respire (4-7-8)</h3>
+                            <div class="tags">
+                                <span class="tag tag-safe">Regulação</span>
+                                <span class="tag tag-calm">Ansiedade</span>
+                            </div>
+                            <p>Guia visual para respiração diafragmática. Reduz frequência cardíaca.</p>
+                            <button class="btn-primary" onclick="App.launch('breath')">Iniciar</button>
+                        </div>
+                    </article>
+
+                    <article class="card">
+                        <div class="card-visual visual-yellow">
+                            <span class="material-symbols-rounded">keyboard</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Digitação</h3>
+                            <div class="tags">
+                                <span class="tag tag-safe">Sem Timer</span>
+                                <span class="tag tag-muscle-memory">Memória muscular</span>
+                            </div>
+                            <p>Treinos de digitação básica ao avançado.
+                                Atenção a tela, e consciencia corporal
+                            </p>
+                            <button class="btn-primary" onclick="App.launch('stretch')">Iniciar</button>
+                        </div>
+                </div>
+            </main>
+
+            <main id="view-game" class="content-view game-viewport hidden" aria-hidden="true">
+                <div class="game-header">
+                    <button class="btn-text" onclick="App.showLibrary()">
+                        <span class="material-symbols-rounded">arrow_back</span> Voltar
+                    </button>
+                    <h2 id="game-title">Jogo Ativo</h2>
+                    <button class="btn-text" onclick="App.restartGame()">
+                        <span class="material-symbols-rounded">refresh</span> Reiniciar
+                    </button>
+                </div>
+                
+                <div id="game-stage" class="game-stage">
+                    </div>
+            </main>
+        </div>
+    </div>
+
+    <dialog id="modal-settings">
+        <div class="modal-header">
+            <h3>Ajustes Sensoriais</h3>
+            <button class="btn-icon" onclick="document.getElementById('modal-settings').close()">
+                <span class="material-symbols-rounded">close</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <label class="switch-control">
+                <span>Silenciar Áudio Global</span>
+                <input type="checkbox" id="pref-mute" class="visually-hidden">
+                <span class="switch-track"></span>
+            </label>
+            <label class="switch-control">
+                <span>Reduzir Movimento (Animações)</span>
+                <input type="checkbox" id="pref-motion" class="visually-hidden">
+                <span class="switch-track"></span>
+            </label>
+        </div>
+    </dialog>
+
+    <dialog id="modal-about">
+        <div class="modal-header">
+            <h3>Sobre a APAFABB</h3>
+            <button class="btn-icon" onclick="document.getElementById('modal-about').close()">✕</button>
+        </div>
+        <div class="modal-body">
+            <p>Plataforma desenvolvida para a Associação de Pais e Amigos, focada em acessibilidade cognitiva e segurança sensorial.</p>
+            <p>Utiliza frequências sonoras não-dissonantes e paletas de cores de baixo estímulo.</p>
+        </div>
+    </dialog>
+
+    <script src="main.js" defer></script>
+</body>
+</html>
